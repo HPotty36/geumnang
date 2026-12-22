@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+/* README 배너 (1280×440을 2배로 찍어 2560×880). ?lang=ko|en&theme=light|dark
+   Chrome headless(--force-device-scale-factor=2 --window-size=1280,440)로 캡처해
+   .github/assets/banner-<lang>-<theme>.png 로 저장한다.
+   색과 서체는 앱(ui/theme/Color.kt, Type.kt)과 동일한 토큰. */
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("../app/src/main/res/font/gowun_batang_regular.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("../app/src/main/res/font/gowun_batang_bold.ttf") format("truetype");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("../app/src/main/res/font/pretendard_regular.otf") format("opentype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("../app/src/main/res/font/pretendard_medium.otf") format("opentype");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("../app/src/main/res/font/pretendard_semibold.otf") format("opentype");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("../app/src/main/res/font/pretendard_bold.otf") format("opentype");
+  font-weight: 700;
+}
+
+.light {
+  --ground: #F4F2EC;
+  --surface: #FAF9F5;
+  --muted: #EBE7DD;
+  --line: #DCD6C9;
+  --ink: #1C1B18;
+  --ink-2: #57544C;
+  --ink-3: #888378;
+  --brand: #233443;
+  --seal: #A42B24;
+  --on-seal: #FAF9F5;
+  --cardshadow: 0 24px 60px -18px rgba(28, 27, 24, 0.18), 0 2px 10px rgba(28, 27, 24, 0.05);
+  --arc: rgba(28, 27, 24, 0.07);
+}
+.dark {
+  --ground: #141413;
+  --surface: #1C1B19;
+  --muted: #252420;
+  --line: #2F2D28;
+  --ink: #ECE8DF;
+  --ink-2: #A8A397;
+  --ink-3: #767166;
+  --brand: #ECE8DF;
+  --seal: #C84A3F;
+  --on-seal: #141413;
+  --cardshadow: 0 0 0 1px #2F2D28, 0 24px 56px -18px rgba(0, 0, 0, 0.65);
+  --arc: rgba(236, 232, 223, 0.08);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; }
+.b {
+  width: 1280px;
+  height: 440px;
+  position: relative;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.arc {
+  position: absolute;
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
+  border: 1.5px solid var(--arc);
+  left: 920px;
+  top: -160px;
+}
+.arc2 {
+  position: absolute;
+  width: 580px;
+  height: 580px;
+  border-radius: 50%;
+  border: 1px solid var(--arc);
+  left: 1010px;
+  top: -70px;
+}
+
+.left {
+  position: absolute;
+  left: 86px;
+  top: 96px;
+  width: 575px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.mark {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  border-radius: 18px;
+  background: #233443;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px -10px rgba(28, 27, 24, 0.35);
+}
+.mark svg {
+  width: 66px;
+  height: 66px;
+}
+.wm-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.wm {
+  font-family: "Gowun Batang", serif;
+  font-size: 86px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+:lang(en) .wm {
+  font-size: 70px;
+  letter-spacing: -0.03em;
+}
+.stamp {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background: var(--seal);
+  color: var(--on-seal);
+  font-family: "Gowun Batang", serif;
+  font-weight: 700;
+  font-size: 23px;
+  display: grid;
+  place-items: center;
+  margin-top: 8px;
+}
+.tag {
+  margin-top: 44px;
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+.sub {
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink-2);
+  letter-spacing: -0.01em;
+}
+
+/* Right: floating Hanji strategy slip card matching app's UnfoldedSlipStage */
+.card {
+  position: absolute;
+  left: 716px;
+  top: 48px;
+  width: 478px;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--cardshadow);
+}
+.card-inner {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 24px 26px 22px;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ctx-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.silk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #233443;
+}
+.ctx {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.mini-stamp {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--seal);
+  border-radius: 2px;
+  color: var(--seal);
+  font-family: "Gowun Batang", serif;
+  font-weight: 700;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+.aphorism {
+  margin-top: 18px;
+  font-family: "Gowun Batang", serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: pre-line;
+}
+:lang(en) .aphorism {
+  font-size: 21px;
+  line-height: 1.42;
+}
+.source {
+  margin-top: 12px;
+  text-align: right;
+  font-family: "Gowun Batang", serif;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.divider {
+  margin: 18px 0 16px;
+  height: 1px;
+  background: var(--line);
+}
+.action-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.25px solid var(--ink-3);
+  margin-top: 3px;
+  flex: none;
+}
+.action-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--seal);
+  margin-bottom: 4px;
+}
+.action-text {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+</style>
+</head>
+<body class="light">
+<div class="b">
+  <div class="arc"></div>
+  <div class="arc2"></div>
+
+  <div class="left">
+    <div class="logo">
+      <div class="mark">
+        <svg viewBox="0 0 108 108" aria-hidden="true">
+          <path fill="#F4F2EC" d="M43,24 C45,21 63,21 65,24 L62,34 L46,34 Z"/>
+          <path fill="#F4F2EC" d="M45,36 C32,41 28,55 30,68 C32,78 41,84 54,84 C67,84 76,78 78,68 C80,55 76,41 63,36 Z"/>
+          <path stroke="#233443" stroke-width="2.8" stroke-linecap="round" d="M41,35 L67,35"/>
+          <path stroke="#A42B24" stroke-width="2.6" stroke-linecap="round" fill="none" d="M54,35 C50,41 46,44 44,49 M54,35 C58,41 62,44 64,49"/>
+          <rect fill="#A42B24" x="47.5" y="54" width="13" height="13" rx="1"/>
+          <rect stroke="#F4F2EC" stroke-width="1.5" fill="none" x="50.2" y="56.7" width="7.6" height="7.6"/>
+        </svg>
+      </div>
+      <div class="wm-wrap">
+        <div class="wm" id="wm">금낭</div>
+        <div class="stamp">錦</div>
+      </div>
+    </div>
+    <div class="tag" id="tag"></div>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-inner">
+      <div class="card-head">
+        <div class="ctx-row">
+          <span class="silk-dot"></span>
+          <span class="ctx" id="ctx"></span>
+        </div>
+        <div class="mini-stamp">錦</div>
+      </div>
+      <div class="aphorism" id="aphorism"></div>
+      <div class="source" id="source"></div>
+      <div class="divider"></div>
+      <div class="action-box">
+        <div class="circle"></div>
+        <div>
+          <div class="action-label" id="actionLabel"></div>
+          <div class="action-text" id="actionText"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const lang = q.get("lang") || "ko";
+document.documentElement.lang = lang;
+document.body.className = q.get("theme") || "light";
+
+const T = {
+  ko: {
+    wm: "금낭",
+    tag: "인생이 힘들 때 매듭을 풀어 꺼내보는 꾀주머니",
+    sub: "상황별 비책 30선 · 내가 미리 묶어두는 주머니 · 낮 한지 / 밤 먹지",
+    ctx: "일이 완전히 꼬였을 때",
+    aphorism: "큰 산은 통째로 옮기지 못해도\n앞에 놓인 돌 하나는 치울 수 있다.",
+    source: "— 채근담의 뜻에서",
+    actionLabel: "지금 바로 할 한 수",
+    actionText: "5분 안에 끝낼 수 있는 가장 작은 일(메일 한 통, 파일 열기, 전화 한 번) 하나만 바로 시작하세요."
+  },
+  en: {
+    wm: "Geumnang",
+    tag: "Zhuge Liang's silk pouches for hard days",
+    sub: "30 situational tactics · Self-sealed future pouches · Offline Android app",
+    ctx: "When everything falls apart",
+    aphorism: "You cannot move a mountain at once,\nbut you can clear the single stone ahead.",
+    source: "— Inspired by Caigentan",
+    actionLabel: "One step right now",
+    actionText: "Start the smallest 5-minute physical task available—one email, one file, or one phone call."
+  }
+}[lang];
+
+Object.keys(T).forEach(k => {
+  const el = document.getElementById(k);
+  if (el) el.textContent = T[k];
+});
+</script>
+</body>
+</html>

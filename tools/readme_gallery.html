@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+/* README 4단 화면 갤러리 (1440×850을 2배로 찍어 2880×1700). ?lang=ko|en&theme=light|dark
+   실제 에뮬레이터 캡처 4장을 한줄평(mlb-scout)과 동일한 4열 폰 카드 구도로 합성한다. */
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("../app/src/main/res/font/gowun_batang_bold.ttf") format("truetype");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("../app/src/main/res/font/pretendard_regular.otf") format("opentype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("../app/src/main/res/font/pretendard_medium.otf") format("opentype");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("../app/src/main/res/font/pretendard_bold.otf") format("opentype");
+  font-weight: 700;
+}
+
+.light {
+  --bg: #EFECE4;
+  --frame-bg: #F4F2EC;
+  --frame-border: rgba(28, 27, 24, 0.12);
+  --shadow: 0 22px 46px -16px rgba(28, 27, 24, 0.22), 0 2px 8px rgba(28, 27, 24, 0.06);
+  --ink: #1C1B18;
+  --ink-2: #5E5B52;
+}
+.dark {
+  --bg: #0D0D0C;
+  --frame-bg: #141413;
+  --frame-border: rgba(236, 232, 223, 0.12);
+  --shadow: 0 24px 52px -16px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(236, 232, 223, 0.06);
+  --ink: #ECE8DF;
+  --ink-2: #9C978B;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; }
+.wrap {
+  width: 1440px;
+  height: 850px;
+  background: var(--bg);
+  padding: 44px 48px 36px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  font-family: "Pretendard", -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.phone {
+  width: 312px;
+  height: 672px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--frame-bg);
+  border: 1px solid var(--frame-border);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.phone img {
+  width: 312px;
+  height: auto;
+  display: block;
+  /* Crop top 64px Android status bar cleanly so UI sits flush like clean app mockups */
+  margin-top: -19px;
+}
+.cap-title {
+  margin-top: 24px;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.cap-sub {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-2);
+  letter-spacing: -0.01em;
+}
+</style>
+</head>
+<body class="light">
+<div class="wrap" id="wrap"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const lang = q.get("lang") || "ko";
+const theme = q.get("theme") || "light";
+document.documentElement.lang = lang;
+document.body.className = theme;
+
+const items = {
+  light: [
+    { src: "../.github/assets/raw/light_home.png", ko: ["주머니", "상황별 비단 주머니와 내 주머니"], en: ["Pouches", "5 crisis pouches & sealed notes"] },
+    { src: "../.github/assets/raw/light_unseal.png", ko: ["매듭 풀기", "길게 누르거나 당겨 봉인 해제"], en: ["Unseal", "Hold or pull cord to untie"] },
+    { src: "../.github/assets/raw/light_slip.png", ko: ["비책지", "한 줄 비책과 지금 바로 할 한 수"], en: ["Strategy Slip", "Grounded tactic & 1-minute step"] },
+    { src: "../.github/assets/raw/light_archive.png", ko: ["서랍", "날짜순 기록과 짧은 메모"], en: ["Drawer", "Chronological log & memos"] },
+  ],
+  dark: [
+    { src: "../.github/assets/raw/dark_home.png", ko: ["주머니", "새벽에도 편한 밤 먹지 테마"], en: ["Pouches", "Low-glare 2 AM sumi-ink mode"] },
+    { src: "../.github/assets/raw/dark_unseal.png", ko: ["매듭 풀기", "어둠 속에서 천천히 봉인 해제"], en: ["Unseal", "Calm unsealing in night mode"] },
+    { src: "../.github/assets/raw/dark_slip.png", ko: ["비책지", "눈이 편한 미색 활자와 체크"], en: ["Strategy Slip", "Soft rice-paper type & action"] },
+    { src: "../.github/assets/raw/dark_create.png", ko: ["새 꾀 묶기", "미래의 나를 위해 미리 봉인"], en: ["Tie a Pouch", "Seal counsel for your future self"] },
+  ]
+}[theme];
+
+const wrap = document.getElementById("wrap");
+items.forEach(item => {
+  const [title, sub] = item[lang];
+  const col = document.createElement("div");
+  col.className = "col";
+  col.innerHTML = `
+    <div class="phone"><img src="${item.src}" alt="${title}"></div>
+    <div class="cap-title">${title}</div>
+    <div class="cap-sub">${sub}</div>
+  `;
+  wrap.appendChild(col);
+});
+</script>
+</body>
+</html>
