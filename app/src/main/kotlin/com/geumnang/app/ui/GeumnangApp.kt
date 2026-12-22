@@ -2,6 +2,7 @@ package com.geumnang.app.ui
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -48,6 +49,7 @@ import com.geumnang.app.ui.screens.ArchiveScreen
 import com.geumnang.app.ui.screens.CreatePouchScreen
 import com.geumnang.app.ui.screens.HomeScreen
 import com.geumnang.app.ui.screens.PouchOpenScreen
+import com.geumnang.app.ui.screens.UpdateScreen
 import com.geumnang.app.ui.theme.GeumnangTheme
 import com.geumnang.app.ui.theme.LocalGeumnangPalette
 import com.geumnang.app.ui.theme.Pretendard
@@ -70,6 +72,12 @@ fun GeumnangApp(
             onOpenPersonal = viewModel::openPersonalPouch,
             onCreatePersonal = { viewModel.openCreatePersonalPouch(null) },
             onEditPersonal = { viewModel.openCreatePersonalPouch(it) },
+            onOpenUpdate = viewModel::openUpdateScreen,
+            onCheckUpdates = { viewModel.checkForUpdates(silent = false) },
+            onDownloadUpdate = viewModel::downloadAndInstallUpdate,
+            onInstallReadyApk = viewModel::installReadyApk,
+            onCancelDownload = viewModel::cancelDownload,
+            onOpenUrl = { url -> openUrl(context, url) },
             onUnsealCurated = viewModel::unsealCuratedPouch,
             onDrawAnother = viewModel::drawAnotherSlip,
             onUnsealPersonal = viewModel::unsealPersonalPouch,
@@ -97,6 +105,12 @@ fun GeumnangAppContent(
     onOpenPersonal: (com.geumnang.app.data.PersonalPouch) -> Unit,
     onCreatePersonal: () -> Unit,
     onEditPersonal: (com.geumnang.app.data.PersonalPouch) -> Unit,
+    onOpenUpdate: () -> Unit,
+    onCheckUpdates: () -> Unit,
+    onDownloadUpdate: () -> Unit,
+    onInstallReadyApk: () -> Unit,
+    onCancelDownload: () -> Unit,
+    onOpenUrl: (String) -> Unit,
     onUnsealCurated: (com.geumnang.app.data.SituationPouch) -> Unit,
     onDrawAnother: (com.geumnang.app.data.SituationPouch, String) -> Unit,
     onUnsealPersonal: (com.geumnang.app.data.PersonalPouch) -> Unit,
@@ -146,9 +160,11 @@ fun GeumnangAppContent(
                     RootTab.POUCHES -> HomeScreen(
                         situationPouches = uiState.situationPouches,
                         personalPouches = uiState.personalPouches,
+                        availableUpdate = uiState.updateState.availableRelease,
                         onOpenSituation = onOpenSituation,
                         onOpenPersonal = onOpenPersonal,
                         onCreatePersonal = onCreatePersonal,
+                        onOpenUpdate = onOpenUpdate,
                         onToggleTheme = onToggleTheme,
                     )
                     RootTab.ARCHIVE -> ArchiveScreen(
@@ -257,6 +273,17 @@ fun GeumnangAppContent(
                     },
                     onClose = onCloseOverlay,
                 )
+
+                ActiveOverlay.AppUpdate -> UpdateScreen(
+                    updateState = uiState.updateState,
+                    lastCheckedMillis = uiState.lastUpdateCheckMillis,
+                    onCheckNow = onCheckUpdates,
+                    onDownloadAndInstall = onDownloadUpdate,
+                    onInstallReadyApk = onInstallReadyApk,
+                    onCancelDownload = onCancelDownload,
+                    onOpenReleasesPage = onOpenUrl,
+                    onClose = onCloseOverlay,
+                )
             }
         }
 
@@ -349,4 +376,12 @@ private fun shareSlip(context: Context, record: OpenedRecord) {
         putExtra(Intent.EXTRA_TEXT, body)
     }
     context.startActivity(Intent.createChooser(intent, "꾀주머니 나누기"))
+}
+
+private fun openUrl(context: Context, url: String) {
+    runCatching {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
+    }
 }

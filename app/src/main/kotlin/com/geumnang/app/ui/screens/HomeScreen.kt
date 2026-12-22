@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -37,14 +38,17 @@ import com.geumnang.app.ui.components.SilkPouchEnvelope
 import com.geumnang.app.ui.theme.GowunBatang
 import com.geumnang.app.ui.theme.LocalGeumnangPalette
 import com.geumnang.app.ui.theme.Pretendard
+import com.geumnang.app.update.ReleaseInfo
 
 @Composable
 fun HomeScreen(
     situationPouches: List<SituationPouch>,
     personalPouches: List<PersonalPouch>,
+    availableUpdate: ReleaseInfo?,
     onOpenSituation: (SituationPouch) -> Unit,
     onOpenPersonal: (PersonalPouch) -> Unit,
     onCreatePersonal: () -> Unit,
+    onOpenUpdate: () -> Unit,
     onToggleTheme: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -93,8 +97,33 @@ fun HomeScreen(
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                            .clickable(onClick = onOpenUpdate),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = GeumnangIcons.Update,
+                            contentDescription = "업데이트 확인",
+                            tint = palette.inkSecondary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        if (availableUpdate != null) {
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .padding(top = 6.dp, end = 6.dp)
+                                    .size(6.dp)
+                                    .clip(CircleShape)
+                                    .background(palette.seal),
+                            )
+                        }
+                    }
+
                     Box(
                         modifier = Modifier
                             .size(36.dp)
@@ -104,11 +133,13 @@ fun HomeScreen(
                     ) {
                         Icon(
                             imageVector = if (palette.isDark) GeumnangIcons.Sun else GeumnangIcons.Moon,
-                            contentDescription = if (palette.isDark) "낮 종이로 전환" else "밤 먹지로 전환",
+                            contentDescription = if (palette.isDark) "낮 종이로 전환" else "밤 화면으로 전환",
                             tint = palette.inkSecondary,
                             modifier = Modifier.size(19.dp),
                         )
                     }
+
+                    Spacer(modifier = Modifier.width(2.dp))
 
                     Row(
                         modifier = Modifier
@@ -138,6 +169,49 @@ fun HomeScreen(
                             color = palette.inkPrimary,
                         )
                     }
+                }
+            }
+        }
+
+        // Quiet hairline notice when a newer GitHub release is available
+        if (availableUpdate != null) {
+            item(key = "update_banner") {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(4.dp))
+                        .border(0.75.dp, palette.hairline, RoundedCornerShape(4.dp))
+                        .background(palette.surface)
+                        .clickable(onClick = onOpenUpdate)
+                        .padding(horizontal = 14.dp, vertical = 11.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(6.dp)
+                                .clip(CircleShape)
+                                .background(palette.seal),
+                        )
+                        Text(
+                            text = "새 버전 ${availableUpdate.tagName}을 설치할 수 있습니다",
+                            fontFamily = Pretendard,
+                            fontWeight = FontWeight.Medium,
+                            fontSize = 13.sp,
+                            color = palette.inkPrimary,
+                        )
+                    }
+                    Text(
+                        text = "업데이트",
+                        fontFamily = Pretendard,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 12.sp,
+                        color = palette.seal,
+                    )
                 }
             }
         }

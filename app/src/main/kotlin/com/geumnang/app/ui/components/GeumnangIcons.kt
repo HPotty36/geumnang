@@ -323,4 +323,29 @@ object GeumnangIcons {
             }
         }.build()
     }
+
+    val Update: ImageVector by lazy {
+        ImageVector.Builder(
+            name = "Update",
+            defaultWidth = 24.dp,
+            defaultHeight = 24.dp,
+            viewportWidth = 24f,
+            viewportHeight = 24f,
+        ).apply {
+            path(
+                stroke = SolidColor(Color.Black),
+                strokeLineWidth = 1.6f,
+                strokeLineCap = StrokeCap.Round,
+                strokeLineJoin = StrokeJoin.Round,
+            ) {
+                moveTo(12f, 4.5f)
+                lineTo(12f, 15f)
+                moveTo(8.5f, 11.5f)
+                lineTo(12f, 15f)
+                lineTo(15.5f, 11.5f)
+                moveTo(5.5f, 18.5f)
+                lineTo(18.5f, 18.5f)
+            }
+        }.build()
+    }
 }

@@ -77,6 +77,10 @@ class GeumnangRepository(context: Context) {
         updateAndSave { it.copy(themeMode = preference.name) }
     }
 
+    suspend fun recordUpdateCheckTime(timestampMillis: Long = System.currentTimeMillis()) {
+        updateAndSave { it.copy(lastUpdateCheckMillis = timestampMillis) }
+    }
+
     /**
      * Picks the next unseen slip from a curated situation pouch; resets cycle once all are read.
      */

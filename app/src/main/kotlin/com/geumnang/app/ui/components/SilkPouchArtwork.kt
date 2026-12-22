@@ -78,7 +78,7 @@ fun SealStamp(
             fontWeight = FontWeight.Bold,
             fontSize = (size.value * 0.52f).sp,
             lineHeight = (size.value * 0.56f).sp,
-            color = if (filled) palette.surface else color,
+            color = if (filled) Color(0xFFFAF9F5) else color,
             textAlign = TextAlign.Center,
         )
     }
@@ -99,8 +99,17 @@ fun SilkPouchEnvelope(
     isSealedBadge: Boolean = false,
     onClick: () -> Unit,
 ) {
+    val palette = LocalGeumnangPalette.current
     val shape = RoundedCornerShape(6.dp)
-    val sealRed = Color(0xFFA42B24)
+    val sealRed = palette.seal
+    val bandBackground = if (palette.isDark) Color(0xFF0A0A0A) else dye.bandPaper
+    val bandTitleColor = if (palette.isDark) palette.inkPrimary else dye.bandInk
+    val bandSubtitleColor = if (palette.isDark) palette.inkSecondary else dye.bandSubInk
+    val bandBorderColor = if (palette.isDark) {
+        dye.weaveSheen.copy(alpha = 0.45f)
+    } else {
+        dye.bandInk.copy(alpha = 0.14f)
+    }
 
     Box(
         modifier = modifier
@@ -173,10 +182,10 @@ fun SilkPouchEnvelope(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(2.dp))
-                    .background(dye.bandPaper)
+                    .background(bandBackground)
                     .border(
                         width = 0.75.dp,
-                        color = dye.bandInk.copy(alpha = 0.14f),
+                        color = bandBorderColor,
                         shape = RoundedCornerShape(2.dp),
                     )
                     .padding(horizontal = 14.dp, vertical = 12.dp),
@@ -190,7 +199,7 @@ fun SilkPouchEnvelope(
                     Text(
                         text = title,
                         style = MaterialTheme.typography.titleLarge,
-                        color = dye.bandInk,
+                        color = bandTitleColor,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -200,7 +209,7 @@ fun SilkPouchEnvelope(
                         fontWeight = FontWeight.Normal,
                         fontSize = 12.sp,
                         lineHeight = 16.sp,
-                        color = dye.bandSubInk,
+                        color = bandSubtitleColor,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -245,8 +254,18 @@ fun HeroSilkPouchCanvas(
     unsealProgress: Float,
     modifier: Modifier = Modifier,
 ) {
+    val palette = LocalGeumnangPalette.current
     val progress = unsealProgress.coerceIn(0f, 1f)
-    val sealRed = Color(0xFFA42B24)
+    val sealRed = palette.seal
+    val heroBandBackground = if (palette.isDark) Color(0xFF0A0A0A) else dye.bandPaper
+    val heroBandInk = if (palette.isDark) palette.inkPrimary else dye.bandInk
+    val heroBandBorder = if (palette.isDark) {
+        dye.weaveSheen.copy(alpha = 0.55f)
+    } else {
+        dye.bandInk.copy(alpha = 0.16f)
+    }
+    val slipPaperColor = if (palette.isDark) Color(0xFF141414) else dye.bandPaper
+    val slipBorderColor = if (palette.isDark) palette.inkTertiary.copy(alpha = 0.4f) else dye.bandInk.copy(alpha = 0.2f)
 
     Box(
         modifier = modifier
@@ -266,13 +285,13 @@ fun HeroSilkPouchCanvas(
             val slipLeft = cx - slipWidth / 2f
             if (progress > 0.04f) {
                 drawRoundRect(
-                    color = dye.bandPaper,
+                    color = slipPaperColor,
                     topLeft = Offset(slipLeft, slipTop),
                     size = Size(slipWidth, h * 0.34f),
                     cornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx()),
                 )
                 drawRoundRect(
-                    color = dye.bandInk.copy(alpha = 0.2f),
+                    color = slipBorderColor,
                     topLeft = Offset(slipLeft, slipTop),
                     size = Size(slipWidth, h * 0.34f),
                     cornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx()),
@@ -280,7 +299,7 @@ fun HeroSilkPouchCanvas(
                 )
                 // Delicate folded slip crease lines
                 drawLine(
-                    color = dye.bandInk.copy(alpha = 0.14f),
+                    color = slipBorderColor,
                     start = Offset(slipLeft + 10.dp.toPx(), slipTop + 14.dp.toPx()),
                     end = Offset(slipLeft + slipWidth - 10.dp.toPx(), slipTop + 14.dp.toPx()),
                     strokeWidth = 0.8.dp.toPx(),
@@ -422,16 +441,16 @@ fun HeroSilkPouchCanvas(
             )
         }
 
-        // Pinned Hanji paper seal band resting cleanly on the lower-center of the pouch
+        // Pinned seal band resting cleanly on the lower-center of the pouch
         Column(
             modifier = Modifier
                 .padding(top = 68.dp)
                 .width(172.dp)
                 .clip(RoundedCornerShape(2.dp))
-                .background(dye.bandPaper.copy(alpha = (1f - progress * 0.45f).coerceAtLeast(0.55f)))
+                .background(heroBandBackground.copy(alpha = (1f - progress * 0.45f).coerceAtLeast(0.55f)))
                 .border(
                     width = 0.75.dp,
-                    color = dye.bandInk.copy(alpha = 0.16f),
+                    color = heroBandBorder,
                     shape = RoundedCornerShape(2.dp),
                 )
                 .padding(horizontal = 12.dp, vertical = 14.dp),
@@ -451,7 +470,7 @@ fun HeroSilkPouchCanvas(
                     lineHeight = 22.sp,
                     textAlign = TextAlign.Center,
                 ),
-                color = dye.bandInk,
+                color = heroBandInk,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )

@@ -75,4 +75,5 @@ data class PersistedState(
     val openedRecords: List<OpenedRecord> = emptyList(),
     val seenSlipIdsByPouch: Map<String, List<String>> = emptyMap(),
     val seededDefaultPersonalPouch: Boolean = false,
+    val lastUpdateCheckMillis: Long = 0L,
 )

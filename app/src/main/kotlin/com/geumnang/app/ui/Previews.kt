@@ -47,9 +47,11 @@ fun HomeDayPreview() {
         HomeScreen(
             situationPouches = CuratedWisdom.pouches,
             personalPouches = SamplePersonalPouches,
+            availableUpdate = null,
             onOpenSituation = {},
             onOpenPersonal = {},
             onCreatePersonal = {},
+            onOpenUpdate = {},
             onToggleTheme = {},
         )
     }
@@ -62,9 +64,11 @@ fun HomeNightPreview() {
         HomeScreen(
             situationPouches = CuratedWisdom.pouches,
             personalPouches = SamplePersonalPouches,
+            availableUpdate = null,
             onOpenSituation = {},
             onOpenPersonal = {},
             onCreatePersonal = {},
+            onOpenUpdate = {},
             onToggleTheme = {},
         )
     }

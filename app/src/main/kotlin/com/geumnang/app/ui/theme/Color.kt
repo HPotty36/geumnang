@@ -14,16 +14,16 @@ val PaperHairline = Color(0xFFDCD6C9)
 val SealVermilion = Color(0xFFA42B24)
 val SealVermilionSoft = Color(0x1AA42B24)
 
-// Night Mode: Sumi Paper for 2 AM Quiet Reading (zero neon, low-glare contrast)
-val NightGround = Color(0xFF141413)
-val NightSurface = Color(0xFF1C1B19)
-val NightMuted = Color(0xFF252420)
-val NightInkPrimary = Color(0xFFECE8DF)
-val NightInkSecondary = Color(0xFFA8A397)
-val NightInkTertiary = Color(0xFF767166)
-val NightHairline = Color(0xFF2F2D28)
-val NightSealVermilion = Color(0xFFC84A3F)
-val NightSealVermilionSoft = Color(0x26C84A3F)
+// Night Mode: Pitch Black (#000000) OLED Dark Mode
+val NightGround = Color(0xFF000000)
+val NightSurface = Color(0xFF0B0B0B)
+val NightMuted = Color(0xFF161616)
+val NightInkPrimary = Color(0xFFF4F2EC)
+val NightInkSecondary = Color(0xFFACA89F)
+val NightInkTertiary = Color(0xFF75726B)
+val NightHairline = Color(0xFF1F1F1F)
+val NightSealVermilion = Color(0xFFD14B40)
+val NightSealVermilionSoft = Color(0x26D14B40)
 
 @Immutable
 data class GeumnangPalette(
